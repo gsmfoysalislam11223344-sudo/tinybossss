@@ -1,0 +1,12 @@
+name: TinyBosses
+version: 1.0.0
+main: me.tinybosses.TinyBosses
+api-version: '26.2'
+description: Tiny boss pets with abilities
+commands:
+  pet:
+    description: Open your pet menu
+    usage: /pet [name|off|give <player> <name>|reload]
+permissions:
+  tinybosses.admin:
+    default: op
