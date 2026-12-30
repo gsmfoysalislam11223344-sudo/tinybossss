@@ -9,6 +9,12 @@ jobs:
         with: { distribution: temurin, java-version: '25' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '9.1.0' }
-      - run: gradle build
+      - name: Unzip and build
+        run: |
+          for z in *.zip; do [ -f "$z" ] && unzip -o "$z"; done
+          file=$(find . -name build.gradle.kts | head -n 1)
+          if [ -z "$file" ]; then echo "build.gradle.kts not found. Upload TinyBosses.zip"; exit 1; fi
+          cd "$(dirname "$file")"
+          gradle build
       - uses: actions/upload-artifact@v4
-        with: { name: TinyBosses, path: build/libs/*.jar }
+        with: { name: TinyBosses, path: '**/build/libs/*.jar' }
